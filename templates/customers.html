@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block title %}Customers{% endblock %}
+{% block page_title %}Customers{% endblock %}
+
+{% block content %}
+<div class="card">
+
+    <form method="GET" action="{{ url_for('customers') }}" class="search-form">
+        <input type="text" name="q" value="{{ query }}"
+               placeholder="Search by name, ID or email">
+        <button type="submit" class="btn btn-navy">Search</button>
+        {% if query %}
+        <a href="{{ url_for('customers') }}" class="btn btn-light">Clear</a>
+        {% endif %}
+    </form>
+
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>City</th>
+                    <th>Monthly income (PKR)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in customers %}
+                <tr>
+                    <td>{{ c.id }}</td>
+                    <td><a href="{{ url_for('customer_detail', customer_id=c.id) }}" class="link">{{ c.name }}</a></td>
+                    <td>{{ c.email }}</td>
+                    <td>{{ c.phone }}</td>
+                    <td>{{ c.city }}</td>
+                    <td>{{ "{:,}".format(c.monthly_income) }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty-state">No customers match your search.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

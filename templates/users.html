@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+
+{% block title %}User Management{% endblock %}
+{% block page_title %}User Management{% endblock %}
+
+{% block content %}
+
+<div class="card card-spaced">
+    <h3 class="section-title">Staff and customer accounts</h3>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Full name</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.username }}</td>
+                    <td>{{ u.full_name }}</td>
+                    <td><span class="badge badge-navy">{{ u.role }}</span></td>
+                    <td>
+                        {% if u.status == 'Active' %}
+                        <span class="badge badge-success">Active</span>
+                        {% else %}
+                        <span class="badge badge-muted">{{ u.status }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <h3 class="section-title">Roles and what they will be allowed to do</h3>
+    <dl class="info-list">
+        <dt>Customer</dt>
+        <dd>View only their own information and loan applications</dd>
+        <dt>Loan Officer</dt>
+        <dd>View customer records; approve or reject loan applications</dd>
+        <dt>Auditor</dt>
+        <dd>Read-only access to records, loan decisions and activity logs</dd>
+        <dt>IT Administrator</dt>
+        <dd>Manage user accounts and system security settings</dd>
+    </dl>
+</div>
+
+{% endblock %}

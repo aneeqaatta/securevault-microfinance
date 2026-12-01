@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+
+{% block title %}Loan Applications{% endblock %}
+{% block page_title %}Loan Applications{% endblock %}
+
+{% block content %}
+
+{% set badge_class = {
+    'Approved': 'badge-success',
+    'Pending': 'badge-warning',
+    'Rejected': 'badge-danger'
+} %}
+
+<div class="card">
+
+    <div class="filter-tabs">
+        <a href="{{ url_for('loans') }}" class="tab {% if not status %}active{% endif %}">All</a>
+        <a href="{{ url_for('loans', status='Pending') }}" class="tab {% if status == 'Pending' %}active{% endif %}">Pending</a>
+        <a href="{{ url_for('loans', status='Approved') }}" class="tab {% if status == 'Approved' %}active{% endif %}">Approved</a>
+        <a href="{{ url_for('loans', status='Rejected') }}" class="tab {% if status == 'Rejected' %}active{% endif %}">Rejected</a>
+    </div>
+
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Amount (PKR)</th>
+                    <th>Purpose</th>
+                    <th>Applied on</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for loan in loans %}
+                <tr>
+                    <td>#{{ loan.id }}</td>
+                    <td>
+                        <a href="{{ url_for('customer_detail', customer_id=loan.customer_id) }}" class="link">
+                            {{ loan.customer_name }}
+                        </a>
+                    </td>
+                    <td>{{ "{:,}".format(loan.amount) }}</td>
+                    <td>{{ loan.purpose }}</td>
+                    <td>{{ loan.applied_on }}</td>
+                    <td><span class="badge {{ badge_class[loan.status] }}">{{ loan.status }}</span></td>
+                    <td>
+                        {% if loan.status == 'Pending' %}
+                        <form method="POST" action="{{ url_for('loan_decision', loan_id=loan.id) }}" class="inline-form">
+                            <input type="hidden" name="decision" value="Approved">
+                            <button type="submit" class="btn btn-sm btn-approve">Approve</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('loan_decision', loan_id=loan.id) }}" class="inline-form">
+                            <input type="hidden" name="decision" value="Rejected">
+                            <button type="submit" class="btn btn-sm btn-reject">Reject</button>
+                        </form>
+                        {% else %}
+                        <span class="muted">Decided</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="empty-state">No applications found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

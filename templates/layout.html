@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark"></span>
+            SecureVault
+        </div>
+
+        <nav class="nav">
+    <a href="{{ url_for('dashboard') }}"
+       class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+    <a href="{{ url_for('customers') }}"
+       {% if request.endpoint in ['customers', 'customer_detail'] %}active{% endif %}
+    <a href="{{ url_for('loans') }}"
+   class="nav-link {% if request.endpoint in ['loans', 'loan_decision'] %}active{% endif %}">Loan Applications</a>
+    <a href="{{ url_for('audit') }}"
+   class="nav-link {% if request.endpoint == 'audit' %}active{% endif %}">Audit Logs</a>
+<a href="{{ url_for('users') }}"
+   class="nav-link {% if request.endpoint == 'users' %}active{% endif %}">User Management</a>
+</nav>
+        <div class="sidebar-footer">
+            <div class="user-name">Demo User</div>
+            <div class="user-role">Role: placeholder</div>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <h2>{% block page_title %}Dashboard{% endblock %}</h2>
+        </header>
+
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+</div>
+{% endblock %}

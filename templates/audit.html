@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+
+{% block title %}Audit Logs{% endblock %}
+{% block page_title %}Audit Logs{% endblock %}
+
+{% block content %}
+
+{% set badge_class = {
+    'Approved': 'badge-success',
+    'Rejected': 'badge-danger'
+} %}
+
+<div class="notice">Read-only view. Auditors can review records but cannot change them.</div>
+
+<div class="card card-spaced">
+    <h3 class="section-title">Loan decisions</h3>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Loan</th>
+                    <th>Customer</th>
+                    <th>Amount (PKR)</th>
+                    <th>Applied on</th>
+                    <th>Decision</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in decisions %}
+                <tr>
+                    <td>#{{ d.id }}</td>
+                    <td>{{ d.customer_name }}</td>
+                    <td>{{ "{:,}".format(d.amount) }}</td>
+                    <td>{{ d.applied_on }}</td>
+                    <td><span class="badge {{ badge_class[d.status] }}">{{ d.status }}</span></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="empty-state">No decisions recorded yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <h3 class="section-title">Activity log</h3>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in activity %}
+                <tr>
+                    <td>{{ entry.time }}</td>
+                    <td>{{ entry.user }}</td>
+                    <td>{{ entry.role }}</td>
+                    <td>{{ entry.action }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

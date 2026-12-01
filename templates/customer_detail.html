@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ customer.name }}{% endblock %}
+{% block page_title %}Customer details{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('customers') }}" class="back-link">&larr; Back to customers</a>
+
+<div class="detail-header">
+    <h1>{{ customer.name }}</h1>
+    <span class="badge badge-success">{{ customer.id }}</span>
+</div>
+
+<div class="detail-grid">
+
+    <div class="card">
+        <h3 class="section-title">Contact information</h3>
+        <dl class="info-list">
+            <dt>Email</dt>
+            <dd>{{ customer.email }}</dd>
+            <dt>Phone</dt>
+            <dd>{{ customer.phone }}</dd>
+            <dt>City</dt>
+            <dd>{{ customer.city }}</dd>
+        </dl>
+    </div>
+
+    <div class="card">
+        <h3 class="section-title">Financial information</h3>
+        <dl class="info-list">
+            <dt>Monthly income</dt>
+            <dd>PKR {{ "{:,}".format(customer.monthly_income) }}</dd>
+        </dl>
+    </div>
+
+</div>
+
+<div class="card">
+    <h3 class="section-title">Loan applications</h3>
+    <p class="muted">Loan history for this customer will appear here once we build the loans page and database.</p>
+</div>
+
+{% endblock %}s
