@@ -1,0 +1,23 @@
+﻿DATA AT REST
+PASS  No plain-text national ID appears anywhere in the database file
+
+WHO SEES WHAT
+PASS  Loan officer sees the full national ID
+PASS  Loan officer sees the income
+PASS  Auditor sees the ID masked, not in full
+PASS  Auditor sees the income (needed to review decisions)
+PASS  Customer sees their own full ID
+PASS  IT administrator is refused and sees no ID
+PASS  The customer list shows no ID numbers and no incomes
+PASS  The log records that the officer saw the full ID
+PASS  The log records that the auditor saw it masked
+
+ADVERSE CONDITIONS
+PASS  Altered ciphertext: page still loads (no crash)
+PASS  Altered ciphertext: warning shown, no ID shown
+PASS  Altered ciphertext: failure recorded in the audit log
+PASS  Value moved from another customer: detected
+PASS  Original value restored: shows normally again
+PASS  Audit log chain still intact after all of this (All 15 entries verified)
+----------------------------------------------------------------------
+16 of 16 checks passed.

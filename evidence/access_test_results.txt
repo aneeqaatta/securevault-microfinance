@@ -1,0 +1,45 @@
+﻿Who               Request                       Expected  Got   Result
+----------------------------------------------------------------------
+Not logged in     GET /customers                302       302   PASS
+Not logged in     GET /customers/C-0002         302       302   PASS
+Not logged in     GET /loans                    302       302   PASS
+Not logged in     GET /audit                    302       302   PASS
+Not logged in     GET /users                    302       302   PASS
+Not logged in     GET /my-account               302       302   PASS
+Not logged in     POST /loans/1001/decision     302       302   PASS
+
+Customer          GET /customers                403       403   PASS
+Customer          GET /customers/C-0002         403       403   PASS
+Customer          GET /loans                    403       403   PASS
+Customer          GET /audit                    403       403   PASS
+Customer          GET /users                    403       403   PASS
+Customer          GET /my-account               200       200   PASS
+Customer          POST /loans/1001/decision     403       403   PASS
+
+Loan Officer      GET /customers                200       200   PASS
+Loan Officer      GET /customers/C-0002         200       200   PASS
+Loan Officer      GET /loans                    200       200   PASS
+Loan Officer      GET /audit                    403       403   PASS
+Loan Officer      GET /users                    403       403   PASS
+Loan Officer      GET /my-account               403       403   PASS
+Loan Officer      POST /loans/1001/decision     302       302   PASS
+
+Auditor           GET /customers                200       200   PASS
+Auditor           GET /customers/C-0002         200       200   PASS
+Auditor           GET /loans                    200       200   PASS
+Auditor           GET /audit                    200       200   PASS
+Auditor           GET /users                    403       403   PASS
+Auditor           GET /my-account               403       403   PASS
+Auditor           POST /loans/1001/decision     403       403   PASS
+
+IT Administrator  GET /customers                403       403   PASS
+IT Administrator  GET /customers/C-0002         403       403   PASS
+IT Administrator  GET /loans                    403       403   PASS
+IT Administrator  GET /audit                    200       200   PASS
+IT Administrator  GET /users                    200       200   PASS
+IT Administrator  GET /my-account               403       403   PASS
+IT Administrator  POST /loans/1001/decision     403       403   PASS
+
+Forged cookie     GET /customers                302       302   PASS
+----------------------------------------------------------------------
+36 of 36 checks passed.

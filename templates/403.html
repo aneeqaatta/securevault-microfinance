@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+
+{% block title %}Access denied{% endblock %}
+{% block page_title %}Access denied{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>You don't have permission to do that</h1>
+    <p class="muted">
+        Your role ({{ session['role'] }}) isn't allowed to open this page.
+        This attempt has been recorded in the audit log.
+    </p>
+    <p style="margin-top: 16px;">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-navy"
+           style="text-decoration: none;">Back to dashboard</a>
+    </p>
+</div>
+{% endblock %}

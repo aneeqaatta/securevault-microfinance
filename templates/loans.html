@@ -47,7 +47,7 @@
                     <td>{{ loan.applied_on }}</td>
                     <td><span class="badge {{ badge_class[loan.status] }}">{{ loan.status }}</span></td>
                     <td>
-                        {% if loan.status == 'Pending' %}
+                        {% if loan.status == 'Pending' and can('loans.decide') %}
                         <form method="POST" action="{{ url_for('loan_decision', loan_id=loan.id) }}" class="inline-form">
                             <input type="hidden" name="decision" value="Approved">
                             <button type="submit" class="btn btn-sm btn-approve">Approve</button>
@@ -56,6 +56,8 @@
                             <input type="hidden" name="decision" value="Rejected">
                             <button type="submit" class="btn btn-sm btn-reject">Reject</button>
                         </form>
+                        {% elif loan.status == 'Pending' %}
+                        <span class="muted">Awaiting decision</span>
                         {% else %}
                         <span class="muted">Decided</span>
                         {% endif %}

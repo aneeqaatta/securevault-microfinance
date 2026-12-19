@@ -491,3 +491,82 @@ input:focus {
 
 .badge-navy  { background: var(--navy-light); }
 .badge-muted { background: var(--muted); }
+/* ---------- Sign in / out button ---------- */
+.logout-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 12px;
+    background: none;
+    border: 1px solid var(--navy-light);
+    border-radius: 8px;
+    color: #c7d2e5;
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.logout-btn:hover {
+    background: var(--navy-light);
+    color: var(--white);
+}
+/* ---------- Audit integrity ---------- */
+.notice-danger {
+    background: #fdecec;
+    color: var(--danger);
+    border-color: #f5c2c2;
+}
+
+.table tbody tr.row-bad td {
+    background: #fdecec;
+    color: var(--danger);
+    font-weight: 600;
+}
+/* ---------- Badge inside a card title ---------- */
+.section-title .badge {
+    margin-left: 8px;
+    font-size: 0.7rem;
+    vertical-align: middle;
+}
+/* ---------- MFA pages ---------- */
+.setup-key {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0 20px;
+    word-break: break-all;
+    user-select: all;
+}
+
+.login-card ol {
+    padding-left: 20px;
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+}
+
+.login-card ol li {
+    margin-bottom: 6px;
+}
+
+.login-link {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+/* ---------- QR code ---------- */
+.qr-code {
+    display: block;
+    width: 200px;
+    height: 200px;
+    margin: 12px auto;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}s

@@ -8,23 +8,49 @@
             <span class="brand-mark"></span>
             SecureVault
         </div>
+<nav class="nav">
+    {% if can('customer.view_own') %}
+    <a href="{{ url_for('my_account') }}"
+       class="nav-link {% if request.endpoint == 'my_account' %}active{% endif %}">My account</a>
+    {% endif %}
 
-        <nav class="nav">
+    {% if session.get('role') and session.get('role') != 'Customer' %}
     <a href="{{ url_for('dashboard') }}"
        class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+    {% endif %}
+
+    {% if can('customers.view') %}
     <a href="{{ url_for('customers') }}"
-       {% if request.endpoint in ['customers', 'customer_detail'] %}active{% endif %}
+       class="nav-link {% if request.endpoint in ['customers', 'customer_detail'] %}active{% endif %}">Customers</a>
+    {% endif %}
+
+    {% if can('loans.view_all') %}
     <a href="{{ url_for('loans') }}"
-   class="nav-link {% if request.endpoint in ['loans', 'loan_decision'] %}active{% endif %}">Loan Applications</a>
+       class="nav-link {% if request.endpoint in ['loans', 'loan_decision'] %}active{% endif %}">Loan Applications</a>
+    {% endif %}
+
+    {% if can('audit.view') %}
     <a href="{{ url_for('audit') }}"
-   class="nav-link {% if request.endpoint == 'audit' %}active{% endif %}">Audit Logs</a>
-<a href="{{ url_for('users') }}"
-   class="nav-link {% if request.endpoint == 'users' %}active{% endif %}">User Management</a>
+       class="nav-link {% if request.endpoint == 'audit' %}active{% endif %}">Audit Logs</a>
+    {% endif %}
+
+    {% if can('users.view') %}
+    <a href="{{ url_for('users') }}"
+       class="nav-link {% if request.endpoint == 'users' %}active{% endif %}">User Management</a>
+    {% endif %}
 </nav>
         <div class="sidebar-footer">
-            <div class="user-name">Demo User</div>
-            <div class="user-role">Role: placeholder</div>
-        </div>
+    {% if session.get('username') %}
+    <div class="user-name">{{ session['username'] }}</div>
+    <div class="user-role">{{ session['role'] }}</div>
+    <form method="POST" action="{{ url_for('logout') }}">
+        <button type="submit" class="logout-btn">Sign out</button>
+    </form>
+    {% else %}
+    <div class="user-name">Not signed in</div>
+    <a href="{{ url_for('login') }}" class="logout-btn">Sign in</a>
+    {% endif %}
+</div>
     </aside>
 
     <div class="main">

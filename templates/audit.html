@@ -10,7 +10,17 @@
     'Rejected': 'badge-danger'
 } %}
 
-<div class="notice">Read-only view. Auditors can review records but cannot change them.</div>
+{% if integrity.ok %}
+<div class="notice">
+    Integrity check passed: {{ integrity.message }}. This is a read-only view.
+</div>
+{% else %}
+<div class="notice notice-danger">
+    <strong>Possible tampering detected.</strong>
+    Entry #{{ integrity.bad_id }}: {{ integrity.message }}.
+    Do not rely on entries from #{{ integrity.bad_id }} onward until this is investigated.
+</div>
+{% endif %}
 
 <div class="card card-spaced">
     <h3 class="section-title">Loan decisions</h3>
@@ -48,6 +58,7 @@
         <table class="table">
             <thead>
                 <tr>
+                    <th>#</th>
                     <th>Time</th>
                     <th>User</th>
                     <th>Role</th>
@@ -56,7 +67,8 @@
             </thead>
             <tbody>
                 {% for entry in activity %}
-                <tr>
+                <tr class="{% if not integrity.ok and entry.id == integrity.bad_id %}row-bad{% endif %}">
+                    <td>{{ entry.id }}</td>
                     <td>{{ entry.time }}</td>
                     <td>{{ entry.user }}</td>
                     <td>{{ entry.role }}</td>

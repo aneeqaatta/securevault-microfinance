@@ -1,0 +1,23 @@
+﻿1. KEY GENERATION
+   New random 256-bit key (shown for the demo only): S9mSQHIKRl...
+
+2. ENCRYPT
+   Plain text : 61101-5550001-1
+   Stored as  : rflSNNvmwNoX8nM8X3-RHTvdsXm1bQA1PuWXQ3_Owv3Mp_LQVKHHRVtj3w==
+
+3. DECRYPT
+   Recovered  : 61101-5550001-1
+   Masked view for auditors: *****-*******-1
+
+4. SAME VALUE, ENCRYPTED TWICE
+   Same ciphertext? False  (a fresh random nonce each time)
+
+5. ATTACKS
+   Flip one bit of the stored value                 -> DETECTED (decryption refused)
+   Move the value to another customer's record      -> DETECTED (decryption refused)
+   Move the value into a different field            -> DETECTED (decryption refused)
+   Decrypt with a different key                     -> DETECTED (decryption refused)
+
+6. COST OF KEY SIZE (10,000 encrypt + decrypt operations, this machine)
+   AES-128-GCM:    41.6 ms total,    4.2 microseconds per round trip
+   AES-256-GCM:    41.0 ms total,    4.1 microseconds per round trip

@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block title %}My account{% endblock %}
+{% block page_title %}My account{% endblock %}
+
+{% block content %}
+
+{% set badge_class = {
+    'Approved': 'badge-success',
+    'Pending': 'badge-warning',
+    'Rejected': 'badge-danger'
+} %}
+
+<div class="detail-header">
+    <h1>{{ customer.name }}</h1>
+    <span class="badge badge-success">{{ customer.id }}</span>
+</div>
+
+{% if not customer.decrypt_ok %}
+<div class="notice notice-danger">
+    <strong>Some of your protected details could not be verified.</strong>
+    They are hidden, and the bank has been alerted through the audit log.
+</div>
+{% endif %}
+
+<div class="detail-grid">
+    <div class="card">
+        <h3 class="section-title">Contact information</h3>
+        <dl class="info-list">
+            <dt>Email</dt>
+            <dd>{{ customer.email }}</dd>
+            <dt>Phone</dt>
+            <dd>{{ customer.phone }}</dd>
+            <dt>City</dt>
+            <dd>{{ customer.city }}</dd>
+        </dl>
+    </div>
+
+    <div class="card">
+        <h3 class="section-title">
+            Financial information
+            <span class="badge badge-navy">Encrypted at rest</span>
+        </h3>
+        <dl class="info-list">
+            <dt>National ID number</dt>
+            <dd>{% if customer.decrypt_ok %}{{ customer.national_id }}{% else %}Unavailable{% endif %}</dd>
+            <dt>Monthly income</dt>
+            <dd>{% if customer.decrypt_ok %}PKR {{ "{:,}".format(customer.monthly_income) }}{% else %}Unavailable{% endif %}</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="card">
+    <h3 class="section-title">My loan applications</h3>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Amount (PKR)</th>
+                    <th>Purpose</th>
+                    <th>Applied on</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for loan in loans %}
+                <tr>
+                    <td>#{{ loan.id }}</td>
+                    <td>{{ "{:,}".format(loan.amount) }}</td>
+                    <td>{{ loan.purpose }}</td>
+                    <td>{{ loan.applied_on }}</td>
+                    <td><span class="badge {{ badge_class[loan.status] }}">{{ loan.status }}</span></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="empty-state">You have no loan applications yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,10 @@
+﻿SECURITY HEADERS
+PASS  Clicking-jacking blocked (X-Frame-Options: DENY)
+PASS  File-type guessing blocked (nosniff)
+PASS  Pages cannot be framed (CSP frame-ancestors none)
+PASS  Scripts only from our own site (CSP script-src 'self')
+PASS  The QR code image is still allowed by the policy
+PASS  No URLs leak to other sites (Referrer-Policy)
+PASS  The server is set not to advertise Werkzeug or Python versions
+
+CACHING

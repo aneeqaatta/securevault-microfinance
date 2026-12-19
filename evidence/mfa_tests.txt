@@ -1,0 +1,39 @@
+﻿THE CODE ALGORITHM
+PASS  Matches the official RFC 6238 test value (T=59)
+PASS  Matches the official RFC 6238 test value (T=1234567890)
+
+THE PASSWORD ALONE IS NOT ENOUGH
+PASS  Right password sends a first-time user to MFA setup
+PASS  ...but no page is open yet (customers redirects to login)
+PASS  ...and the dashboard is closed too
+
+ENROLMENT
+PASS  Setup page loads and shows a setup key
+PASS  Setup page tells browsers not to keep a copy (it shows a secret)
+PASS  Setup page shows a scannable QR code
+PASS  The stored MFA secret is encrypted (not in the database file as text)
+PASS  A wrong code does not enrol or sign in
+PASS  The right code enrols and signs in
+PASS  The dashboard is now open
+
+SIGNING IN AGAIN
+PASS  An enrolled user is sent to the code page
+PASS  Replay: the code that was already used is refused
+PASS  A fresh code (next time step) is accepted
+
+ADVERSE CONDITIONS
+PASS  A disabled account gets no MFA step at all
+PASS  Five wrong codes lock the account
+PASS  While locked, even a correct code is refused
+PASS  While locked, even the correct password is refused
+PASS  An old, half-finished sign-in has expired
+PASS  A forged cookie cannot jump to the code step
+
+AUDIT TRAIL
+PASS  The log contains: Password accepted, waiting for MFA code
+PASS  The log contains: MFA enrolled
+PASS  The log contains: Logged in (password + MFA)
+PASS  The log contains: Failed MFA code
+PASS  The log chain is still intact (All 49 entries verified)
+----------------------------------------------------------------------
+26 of 26 checks passed.

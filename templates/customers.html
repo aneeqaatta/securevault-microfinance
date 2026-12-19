@@ -8,7 +8,7 @@
 
     <form method="GET" action="{{ url_for('customers') }}" class="search-form">
         <input type="text" name="q" value="{{ query }}"
-               placeholder="Search by name, ID or email">
+               placeholder="Search by name, ID, email or city">
         <button type="submit" class="btn btn-navy">Search</button>
         {% if query %}
         <a href="{{ url_for('customers') }}" class="btn btn-light">Clear</a>
@@ -24,7 +24,6 @@
                     <th>Email</th>
                     <th>Phone</th>
                     <th>City</th>
-                    <th>Monthly income (PKR)</th>
                 </tr>
             </thead>
             <tbody>
@@ -35,11 +34,10 @@
                     <td>{{ c.email }}</td>
                     <td>{{ c.phone }}</td>
                     <td>{{ c.city }}</td>
-                    <td>{{ "{:,}".format(c.monthly_income) }}</td>
                 </tr>
                 {% else %}
                 <tr>
-                    <td colspan="6" class="empty-state">No customers match your search.</td>
+                    <td colspan="5" class="empty-state">No customers match your search.</td>
                 </tr>
                 {% endfor %}
             </tbody>

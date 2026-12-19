@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Local backup files
+*.bak
+
+# Private keys and certificates
+*.pem
+*.key
+
+# Local environment files
+.env.*
+!.env.example

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Set up verification{% endblock %}
+
+{% block body %}
+<div class="login-page">
+    <div class="login-card">
+        <div class="login-brand">
+            <span class="brand-mark"></span> SecureVault
+        </div>
+
+        <h1>Set up two-step sign-in</h1>
+        <p class="login-sub">A second step protects your account even if your password is stolen.</p>
+
+        <ol>
+            <li>Install an authenticator app on your phone (Google Authenticator or Microsoft Authenticator).</li>
+            {% if qr_uri %}
+            <li>Add an account and choose <strong>Scan a QR code</strong>, then scan this:</li>
+            {% else %}
+            <li>Add an account and choose <strong>Enter a setup key</strong>.</li>
+            {% endif %}
+        </ol>
+
+        {% if qr_uri %}
+        <img class="qr-code" src="{{ qr_uri }}" alt="QR code for setting up your authenticator app">
+        <p class="login-sub">Cannot scan it? Choose <strong>Enter a setup key</strong> instead.</p>
+        {% endif %}
+
+        <p class="login-sub">Account name: <strong>{{ username }}</strong>. Key type: <strong>time based</strong>. Key:</p>
+        <div class="setup-key">{{ secret }}</div>
+
+        {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('mfa_setup') }}">
+            <label for="code">Enter the 6-digit code from the app</label>
+            <input type="text" id="code" name="code" inputmode="numeric"
+                   autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"
+                   required autofocus>
+
+            <button type="submit" class="btn btn-primary">Confirm and sign in</button>
+        </form>
+
+        <a href="{{ url_for('login') }}" class="login-link">Back to sign in</a>
+    </div>
+</div>
+{% endblock %}

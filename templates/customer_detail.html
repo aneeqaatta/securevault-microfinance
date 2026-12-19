@@ -12,6 +12,14 @@
     <span class="badge badge-success">{{ customer.id }}</span>
 </div>
 
+{% if not customer.decrypt_ok %}
+<div class="notice notice-danger">
+    <strong>Protected data could not be verified.</strong>
+    The stored ID number or income failed its integrity check, so it is not shown.
+    This has been recorded in the audit log.
+</div>
+{% endif %}
+
 <div class="detail-grid">
 
     <div class="card">
@@ -27,10 +35,15 @@
     </div>
 
     <div class="card">
-        <h3 class="section-title">Financial information</h3>
+        <h3 class="section-title">
+            Financial information
+            <span class="badge badge-navy">Encrypted at rest</span>
+        </h3>
         <dl class="info-list">
+            <dt>National ID number</dt>
+            <dd>{% if customer.decrypt_ok %}{{ customer.national_id }}{% else %}Unavailable{% endif %}</dd>
             <dt>Monthly income</dt>
-            <dd>PKR {{ "{:,}".format(customer.monthly_income) }}</dd>
+            <dd>{% if customer.decrypt_ok %}PKR {{ "{:,}".format(customer.monthly_income) }}{% else %}Unavailable{% endif %}</dd>
         </dl>
     </div>
 
@@ -38,7 +51,7 @@
 
 <div class="card">
     <h3 class="section-title">Loan applications</h3>
-    <p class="muted">Loan history for this customer will appear here once we build the loans page and database.</p>
+    <p class="muted">Loan history for this customer is shown on the Loan Applications page.</p>
 </div>
 
-{% endblock %}s
+{% endblock %}
