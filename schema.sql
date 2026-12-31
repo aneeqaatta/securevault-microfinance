@@ -13,6 +13,8 @@ CREATE TABLE customers (
     phone              TEXT NOT NULL,
     city               TEXT NOT NULL,
     national_id_enc    TEXT NOT NULL,         -- AES-256-GCM, never plain text
+    national_id_fp     TEXT NOT NULL UNIQUE   -- keyed fingerprint: finds duplicate CNICs
+                       CHECK (length(national_id_fp) = 64),
     monthly_income_enc TEXT NOT NULL          -- AES-256-GCM, never plain text
 );
 

@@ -3,7 +3,7 @@ import secrets
 from werkzeug.security import generate_password_hash
 
 from audit_chain import add_entry
-from crypto_utils import encrypt_field, field_context
+from customer_store import add_customer
 from database import get_db, init_db
 
 # (id, name, email, phone, city, monthly_income, national_id)
@@ -58,19 +58,10 @@ def seed():
     init_db()  # start from a clean, empty database
     conn = get_db()
 
-    # Sensitive fields are encrypted before they ever reach the database.
-    customer_rows = []
+    # Every customer goes through add_customer: the CNIC is checked, fingerprinted for
+    # duplicate detection and encrypted before it reaches the database.
     for cid, name, email, phone, city, income, national_id in CUSTOMERS:
-        customer_rows.append((
-            cid, name, email, phone, city,
-            encrypt_field(national_id, field_context(cid, "national_id")),
-            encrypt_field(str(income), field_context(cid, "monthly_income")),
-        ))
-    conn.executemany(
-        "INSERT INTO customers (id, name, email, phone, city, "
-        "national_id_enc, monthly_income_enc) VALUES (?, ?, ?, ?, ?, ?, ?)",
-        customer_rows,
-    )
+        add_customer(conn, cid, name, email, phone, city, income, national_id)
 
     # Give every account a random password, but store only its hash.
     credentials = []

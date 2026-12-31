@@ -231,3 +231,4 @@ __marimo__/
 # Local environment files
 .env.*
 !.env.example
+~$*.docx
